@@ -1,5 +1,4 @@
-// Datos de prueba con la misma forma que las respuestas de Data Dragon. Los valores son inventados:
-// sirven para probar el código sin conexión a internet y no representan datos reales del juego.
+// misma forma que Data Dragon pero con valores inventados (para testear sin internet)
 const version = '99.1.1';
 const spell = (name, cooldown, maxrank = 5) => ({ id: name, name, maxrank, cooldown });
 const resumen = (id, name, title) => ({ id, name, title, image: { full: `${id}.png` } });
@@ -42,7 +41,6 @@ const runasLocal = [
   { id: 8100, name: 'Dominación', slots: [{ runes: [{ id: 8101, name: 'Runa D' }] }] },
 ];
 
-// Fuente falsa con la misma interfaz que src/data/ddragon.js
 const crearFuente = (v = version) => ({
   ultimaVersion: async () => v,
   campeones: async () => listado,

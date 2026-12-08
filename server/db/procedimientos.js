@@ -1,7 +1,5 @@
-// "Procedimientos almacenados" de extracción.
-// MongoDB no tiene procedimientos almacenados como las bases relacionales. Su equivalente son las
-// VISTAS: una consulta (pipeline de agregación) guardada en el servidor, que se consulta como una colección.
-// La API lee solo a través de estas vistas, de modo que la lógica de extracción vive en la base de datos.
+// Mongo no tiene procedimientos almacenados: uso vistas (consultas guardadas en la base).
+// La API solo lee desde estas vistas.
 const vistas = [
   {
     nombre: 'v_campeones_listado',

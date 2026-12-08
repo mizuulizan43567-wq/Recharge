@@ -1,5 +1,4 @@
-// Prueba de carga y estrés de la API de Recharge. Uso: MONGODB_URI_PRUEBA=mongodb://127.0.0.1:27017 npm test
-// Crea una base temporal con datos de prueba, levanta la API y mide 4 escenarios. Ver tests/plan-pruebas.md.
+// PC-01 a PC-04 · MONGODB_URI_PRUEBA=mongodb://127.0.0.1:27017 npm test (crea una base temporal)
 const S = require('node:path').resolve(__dirname, '../../server');
 const URI = process.env.MONGODB_URI_PRUEBA;
 if (!URI) { console.error('Defina MONGODB_URI_PRUEBA con un MongoDB local (nunca Atlas).'); process.exit(1); }

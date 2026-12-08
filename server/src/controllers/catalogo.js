@@ -1,4 +1,3 @@
-// Capa de controladores: recibe la petición ya validada, llama al repositorio y arma la respuesta.
 function crearControladores(repo) {
   return {
     listarCampeones: async (_req, res) => res.json(await repo.listarCampeones()),

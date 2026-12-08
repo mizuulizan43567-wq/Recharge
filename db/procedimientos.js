@@ -1,23 +1,10 @@
-// =============================================================================
-// Recharge — Procedimientos almacenados de mantención (MongoDB)
-// -----------------------------------------------------------------------------
-// Equivale al "procedimientos.sql" de un proyecto relacional.
-//
-// Por qué no es SQL: Recharge usa MongoDB Atlas. MongoDB no ejecuta SQL ni tiene
-// CREATE PROCEDURE, y desde la versión 8.0 ya no admite funciones JavaScript guardadas
-// en el servidor (system.js). Sus equivalentes son:
-//   1. Procedimientos de EXTRACCIÓN: las 4 vistas (consultas guardadas en la base),
-//      creadas por db/script.js. La API solo lee desde ellas.
-//   2. Procedimientos de MANTENCIÓN: las funciones de este archivo. Se cargan en mongosh
-//      y se ejecutan contra la base, con nombre, parámetros y resultado definidos.
-//
-// Uso (desde la raíz del repositorio, con el usuario de CARGA):
+// Procedimientos de mantención (equivale a procedimientos.sql).
+// Mongo no tiene CREATE PROCEDURE y desde la 8.0 no guarda funciones JS en el servidor,
+// así que quedan acá: funciones con nombre y parámetros que se cargan en mongosh.
+// Los de extracción son las 4 vistas que crea db/script.js.
 //   mongosh "<MONGODB_URI_CARGA>" --eval "load('db/procedimientos.js'); rc_estadoCatalogo()"
-//   mongosh "<MONGODB_URI_CARGA>" --shell db/procedimientos.js      (modo interactivo)
-// Para trabajar sobre otra base, define BASE antes: --eval "var BASE='recharge_prueba'; load(...)"
-//
-// Ver docs/protocolo-mantenciones.md para saber cuándo usar cada uno.
-// =============================================================================
+//   mongosh "<MONGODB_URI_CARGA>" --shell db/procedimientos.js   (interactivo)
+// Otra base: var BASE='recharge_prueba' antes del load. Cuándo usar cada uno: docs/protocolo-mantenciones.md
 
 const { colecciones } = require(__dirname + '/../server/db/esquemas.js');
 const { vistas } = require(__dirname + '/../server/db/procedimientos.js');
@@ -25,11 +12,7 @@ const { vistas } = require(__dirname + '/../server/db/procedimientos.js');
 const rcBase = () => db.getSiblingDB(typeof BASE !== 'undefined' ? BASE : 'recharge');
 const RC_CATALOGO = ['campeones', 'items', 'runas'];
 
-// ---------------------------------------------------------------------------
-// rc_estadoCatalogo()  —  PREVENTIVA
-// Informa la versión del parche cargado, la fecha de la última carga y la cantidad de
-// documentos por colección. Sin parámetros. No modifica datos.
-// ---------------------------------------------------------------------------
+// rc_estadoCatalogo() · preventiva · versión, fecha de carga, totales y vistas. No modifica nada.
 function rc_estadoCatalogo() {
   const b = rcBase();
   const meta = b.metadatos.findOne({ _id: 'catalogo' });
@@ -44,12 +27,8 @@ function rc_estadoCatalogo() {
   return estado;
 }
 
-// ---------------------------------------------------------------------------
-// rc_verificarIntegridad()  —  PREVENTIVA / CORRECTIVA (diagnóstico)
-// Revisa que todos los documentos cumplan su $jsonSchema, que no haya nombres duplicados,
-// que cada habilidad tenga tantos cooldowns como niveles y que todo sea de la misma versión.
-// Sin parámetros. No modifica datos. Devuelve { ok, problemas: [...] }.
-// ---------------------------------------------------------------------------
+// rc_verificarIntegridad() · preventiva/correctiva · busca docs fuera del esquema, duplicados,
+// cooldowns que no calzan con los niveles y versiones mezcladas. Devuelve { ok, problemas }.
 function rc_verificarIntegridad() {
   const b = rcBase();
   const problemas = [];
@@ -79,12 +58,7 @@ function rc_verificarIntegridad() {
   return resultado;
 }
 
-// ---------------------------------------------------------------------------
-// rc_recrearVistas()  —  CORRECTIVA
-// Borra y vuelve a crear las 4 vistas de extracción con su definición vigente.
-// Se usa si una vista se borró o quedó con una definición antigua. Sin parámetros.
-// No toca los datos de las colecciones.
-// ---------------------------------------------------------------------------
+// rc_recrearVistas() · correctiva · vuelve a crear las 4 vistas (si se borró o quedó vieja una).
 function rc_recrearVistas() {
   const b = rcBase();
   for (const v of vistas) {
@@ -96,12 +70,8 @@ function rc_recrearVistas() {
   return creadas;
 }
 
-// ---------------------------------------------------------------------------
-// rc_respaldarCatalogo(sufijo)  —  PREVENTIVA
-// Copia campeones, items, runas y metadatos a colecciones bak_<colección>_<sufijo>.
-// Parámetro: sufijo (texto, letras/números/guion bajo), por ejemplo '20261208'.
-// Se ejecuta antes de cada carga de parche o cambio manual.
-// ---------------------------------------------------------------------------
+// rc_respaldarCatalogo(sufijo) · preventiva · copia el catálogo a bak_<colección>_<sufijo>.
+// sufijo: letras, números o _ (ej. '20261208'). Correrlo antes de cada carga o cambio a mano.
 function rc_respaldarCatalogo(sufijo) {
   if (!/^[A-Za-z0-9_]{1,30}$/.test(String(sufijo))) throw new Error('sufijo inválido: usa letras, números o _');
   const b = rcBase();
@@ -115,12 +85,8 @@ function rc_respaldarCatalogo(sufijo) {
   return copias;
 }
 
-// ---------------------------------------------------------------------------
-// rc_restaurarCatalogo(sufijo)  —  CORRECTIVA
-// Restaura campeones, items, runas y metadatos desde un respaldo creado con
-// rc_respaldarCatalogo(sufijo). Los documentos vuelven a pasar por la validación.
-// Parámetro: sufijo del respaldo. Falla sin cambiar nada si el respaldo no existe.
-// ---------------------------------------------------------------------------
+// rc_restaurarCatalogo(sufijo) · correctiva · vuelve al respaldo (pasa de nuevo por la validación).
+// Si el respaldo no existe falla sin tocar nada.
 function rc_restaurarCatalogo(sufijo) {
   const b = rcBase();
   const nombres = b.getCollectionNames();
@@ -136,10 +102,7 @@ function rc_restaurarCatalogo(sufijo) {
   return restaurados;
 }
 
-// ---------------------------------------------------------------------------
-// rc_eliminarRespaldo(sufijo)  —  PREVENTIVA
-// Borra las colecciones bak_*_<sufijo>, para no acumular respaldos antiguos.
-// ---------------------------------------------------------------------------
+// rc_eliminarRespaldo(sufijo) · preventiva · borra bak_*_<sufijo>.
 function rc_eliminarRespaldo(sufijo) {
   const b = rcBase();
   const borradas = b.getCollectionNames().filter((n) => n.startsWith('bak_') && n.endsWith(`_${sufijo}`));
@@ -148,19 +111,9 @@ function rc_eliminarRespaldo(sufijo) {
   return borradas;
 }
 
-// ---------------------------------------------------------------------------
-// rc_actualizarAbilityHaste(tipo, id, valor, alcance)  —  ADAPTATIVA / CORRECTIVA
-// Cambia el Ability Haste de un ítem o runa, por ejemplo cuando un parche cambia su valor
-// o cuando se corrige un valor mal cargado (como la runa Comodín).
-// Parámetros:
-//   tipo     'items' o 'runas'
-//   id       identificador del ítem o runa (ej. '8316')
-//   valor    número mayor que 0
-//   alcance  (opcional) null = todas las habilidades, 'basicas' = Q, W y E, o 'Q'|'W'|'E'|'R'.
-//            Si se omite, se mantiene el alcance actual.
-// Importante: el cambio se pierde en la próxima carga si no se registra también en
-// server/db/datos/overrides.json (ver protocolo de mantenciones).
-// ---------------------------------------------------------------------------
+// rc_actualizarAbilityHaste(tipo, id, valor, alcance) · correctiva/adaptativa
+// tipo: 'items' | 'runas' · valor > 0 · alcance opcional: null, 'basicas', 'Q', 'W', 'E' o 'R'
+// ojo: se pierde en el próximo db:seed si no se anota también en server/db/datos/overrides.json
 function rc_actualizarAbilityHaste(tipo, id, valor, alcance) {
   if (!['items', 'runas'].includes(tipo)) throw new Error("tipo debe ser 'items' o 'runas'");
   if (typeof valor !== 'number' || !(valor > 0)) throw new Error('valor debe ser un número mayor que 0');
@@ -172,11 +125,7 @@ function rc_actualizarAbilityHaste(tipo, id, valor, alcance) {
   return r.modifiedCount;
 }
 
-// ---------------------------------------------------------------------------
-// rc_limpiarTemporales()  —  PREVENTIVA
-// Borra las colecciones temporales stg_* que pudo dejar una carga interrumpida.
-// Sin parámetros. No toca los datos publicados.
-// ---------------------------------------------------------------------------
+// rc_limpiarTemporales() · preventiva · borra los stg_* que deja una carga cortada.
 function rc_limpiarTemporales() {
   const b = rcBase();
   const temporales = b.getCollectionNames().filter((n) => n.startsWith('stg_'));

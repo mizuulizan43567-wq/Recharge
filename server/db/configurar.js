@@ -1,5 +1,4 @@
-// Configuración de la base de datos: crea (o actualiza) colecciones con sus reglas de validación,
-// índices y vistas. Se puede ejecutar varias veces sin dañar los datos (idempotente).
+// idempotente: se puede correr varias veces sin perder datos
 const { colecciones } = require('./esquemas');
 const { vistas } = require('./procedimientos');
 

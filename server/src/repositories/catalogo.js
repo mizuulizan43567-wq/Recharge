@@ -1,5 +1,4 @@
-// Capa de acceso a datos: lee SOLO las vistas de MongoDB (los "procedimientos almacenados" de extracción).
-// La API nunca consulta las colecciones directamente ni escribe en ellas.
+// solo lee las vistas v_*, nunca las colecciones directo
 const sinGuionId = ({ _id, ...resto }) => ({ id: _id, ...resto });
 
 function crearRepositorio(db) {

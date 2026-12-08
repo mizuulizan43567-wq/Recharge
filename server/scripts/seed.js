@@ -1,6 +1,4 @@
-// npm run db:seed          ->  descarga el catálogo desde Data Dragon y lo despliega en MongoDB.
-// npm run db:seed:prueba   ->  solo descarga y muestra qué se cargaría (no escribe nada).
-// Opciones: --dry-run  --limit=10  --version=15.1.1
+// db:seed:prueba = --dry-run (no escribe). Otras opciones: --limit=10 --version=15.1.1
 const fs = require('fs');
 const path = require('path');
 const { leerVariables } = require('../src/config/env');

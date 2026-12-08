@@ -1,4 +1,4 @@
-/* Paleta definida en el informe: tema oscuro por defecto y acento dorado. */
+/* oscuro por defecto, acento dorado */
 :root, :root[data-tema='oscuro'] {
   --fondo: #121212;
   --superficie: #1e1e1e;
@@ -120,7 +120,7 @@ img { display: block; border-radius: 8px; }
 @keyframes girar { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .girando { animation: none; } }
 
-/* HU-015: en pantallas angostas los paneles se apilan */
+/* HU-015: en pantallas angostas se apila todo */
 @media (max-width: 980px) {
   .selectores { grid-template-columns: 1fr; }
 }

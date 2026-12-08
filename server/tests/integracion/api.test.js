@@ -1,5 +1,4 @@
-// Pruebas de la API (HU-017 y casos CP-07 a CP-10 de la estrategia de pruebas), contra un MongoDB real.
-// Uso:  MONGODB_URI_PRUEBA=mongodb://127.0.0.1:27017 npm run test:integracion
+// HU-017, CP-07 a CP-10 · MONGODB_URI_PRUEBA=mongodb://127.0.0.1:27017 npm run test:integracion (nunca Atlas)
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { MongoClient } = require('mongodb');

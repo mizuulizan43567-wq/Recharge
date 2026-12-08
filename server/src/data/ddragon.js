@@ -1,4 +1,3 @@
-// Cliente HTTP de Data Dragon (datos estáticos del juego publicados por Riot Games).
 const BASE = 'https://ddragon.leagueoflegends.com';
 
 async function pedirJson(url, reintentos = 3) {

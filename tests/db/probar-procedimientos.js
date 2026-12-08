@@ -1,9 +1,6 @@
-// Prueba de los procedimientos de mantención (db/procedimientos.js) sobre una base de PRUEBA.
-// Requiere haber creado la base con datos de prueba:
-//   mongosh "<URI>" --eval "var BASE='recharge_prueba', DATOS_PRUEBA=true" --file db/script.js
-// Ejecución:
-//   mongosh "<URI>" --eval "var BASE='recharge_prueba'" --file tests/db/probar-procedimientos.js
-// Nunca usar BASE='recharge': la prueba modifica y restaura datos.
+// prueba db/procedimientos.js sobre una base de prueba (modifica y restaura datos, nunca usar 'recharge')
+// antes: mongosh "<URI>" --eval "var BASE='recharge_prueba', DATOS_PRUEBA=true" --file db/script.js
+// correr: mongosh "<URI>" --eval "var BASE='recharge_prueba'" --file tests/db/probar-procedimientos.js
 if (typeof BASE === 'undefined' || BASE === 'recharge') throw new Error("Define BASE con una base de prueba, no 'recharge'");
 load(__dirname + '/../../db/procedimientos.js');
 const b = db.getSiblingDB(BASE);

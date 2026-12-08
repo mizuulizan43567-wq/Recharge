@@ -1,4 +1,4 @@
-// HU-014: alterna entre tema claro y oscuro.
+// HU-014
 export function BotonTema({ tema, onCambiar }) {
   const oscuro = tema === 'oscuro';
   return (

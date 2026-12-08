@@ -1,4 +1,4 @@
-// npm start  ->  inicia la API usando la cuenta de SOLO LECTURA (SEG-02).
+// la API usa la cuenta de solo lectura (SEG-02)
 const { leerVariables } = require('./config/env');
 const { conectar } = require('./config/mongo');
 const { crearApp } = require('./app');

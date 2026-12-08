@@ -1,4 +1,4 @@
-// Indicador de carga y mensaje de error reutilizables (RNF07: los errores se informan sin romper la interfaz).
+// RNF07: mostrar el error sin romper el resto de la pantalla
 export function Cargando({ texto = 'Cargando…' }) {
   return <p className="estado" role="status"><span className="girando" aria-hidden="true" />{texto}</p>;
 }

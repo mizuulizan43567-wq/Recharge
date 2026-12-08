@@ -1,4 +1,3 @@
-// Conexión a MongoDB (Atlas o local). Cada cuenta se conecta con su propia cadena de conexión.
 const { MongoClient } = require('mongodb');
 
 async function conectar(uri, nombreBaseDatos) {

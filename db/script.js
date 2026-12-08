@@ -1,26 +1,9 @@
-// =============================================================================
-// Recharge — Script de creación de la base de datos (MongoDB)
-// -----------------------------------------------------------------------------
-// Equivale al "script.sql" de un proyecto relacional. Recharge usa MongoDB Atlas,
-// donde no se ejecuta SQL: este script se ejecuta con mongosh.
-//
-// Crea (o actualiza, si ya existen) en la base `recharge`:
-//   - Colecciones con validación $jsonSchema estricta: campeones, items, runas, metadatos.
-//   - Índices por nombre.
-//   - Las 4 vistas de extracción (los "procedimientos almacenados" de lectura).
-// Opcionalmente inserta un conjunto pequeño de DATOS DE PRUEBA.
-//
-// Uso (desde la raíz del repositorio, con el usuario de CARGA):
+// Creación de la base `recharge` (equivale al script.sql; Mongo no corre SQL, esto se corre con mongosh).
+// Crea las colecciones con $jsonSchema, los índices y las 4 vistas. Es idempotente.
 //   mongosh "<MONGODB_URI_CARGA>" --file db/script.js
-// Con datos de prueba, en una base aparte:
-//   mongosh "<MONGODB_URI_CARGA>" --eval "var BASE='recharge_prueba', DATOS_PRUEBA=true" --file db/script.js
-//
-// Los datos reales (173 campeones, 70 ítems, 5 runas) se cargan desde Data Dragon con:
-//   cd server && npm run db:seed
-//
-// Es idempotente: se puede ejecutar varias veces sin perder datos.
-// Las definiciones se leen de server/db/ para que el script y la API usen exactamente las mismas reglas.
-// =============================================================================
+//   con datos de prueba en otra base: --eval "var BASE='recharge_prueba', DATOS_PRUEBA=true" --file db/script.js
+// Los datos reales se cargan con `npm run db:seed` (en server/).
+// Las reglas se leen de server/db/ para no tenerlas duplicadas.
 
 const { colecciones } = require(__dirname + '/../server/db/esquemas.js');
 const { vistas } = require(__dirname + '/../server/db/procedimientos.js');
@@ -31,7 +14,7 @@ const existe = (nombre) => base.getCollectionNames().includes(nombre);
 
 print(`\n== Recharge: configurando la base "${nombreBase}" ==`);
 
-// 1. Colecciones con validación e índices
+// 1. colecciones + índices
 for (const [nombre, def] of Object.entries(colecciones)) {
   const opciones = { validator: def.validator, validationLevel: 'strict', validationAction: 'error' };
   if (existe(nombre)) {
@@ -44,14 +27,14 @@ for (const [nombre, def] of Object.entries(colecciones)) {
   for (const idx of def.indices) print(`    índice ${base.getCollection(nombre).createIndex(idx.clave, idx.opciones)}`);
 }
 
-// 2. Vistas de extracción (se recrean para que siempre tengan la definición vigente)
+// 2. vistas (se recrean para que queden con la definición actual)
 for (const v of vistas) {
   if (existe(v.nombre)) base.getCollection(v.nombre).drop();
   base.createView(v.nombre, v.origen, v.pipeline);
   print(`  vista ${v.nombre}: creada sobre ${v.origen}`);
 }
 
-// 3. Datos de prueba (opcional). Valores ficticios, marcados con la versión "prueba".
+// 3. datos de prueba (inventados, version = 'prueba')
 if (typeof DATOS_PRUEBA !== 'undefined' && DATOS_PRUEBA) {
   if (base.campeones.countDocuments() > 0) {
     print('  datos de prueba: OMITIDOS, la colección campeones ya tiene datos');
@@ -70,7 +53,7 @@ if (typeof DATOS_PRUEBA !== 'undefined' && DATOS_PRUEBA) {
         habilidades: [h('Q', 'Habilidad Q', [8, 8, 8, 8, 8, 8]), h('W', 'Habilidad W', [10, 10, 10, 10, 10, 10]),
                       h('E', 'Habilidad E', [16, 16, 16, 16, 16, 16]), h('R', 'Habilidad R', [6])] },
     ]);
-    // 7 ítems: permiten probar el límite de 6 espacios (CA-011.2) y el alcance "solo R" (CA-010.2).
+    // 7 ítems para probar el límite de 6 (CA-011.2) y el "solo R" (CA-010.2)
     base.items.insertMany([
       { _id: '9001', nombre: 'Ítem de prueba general', imagenUrl: img('item', '3158.png'), abilityHaste: 20, habilidadEspecifica: null, version: v },
       { _id: '9002', nombre: 'Ítem de prueba solo R', imagenUrl: img('item', '3158.png'), abilityHaste: 15, habilidadEspecifica: 'R', version: v },

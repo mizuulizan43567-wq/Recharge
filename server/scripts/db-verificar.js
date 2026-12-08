@@ -1,5 +1,4 @@
-// npm run db:verificar  ->  comprueba el principio de mínimo privilegio (SEG-02) con las dos cuentas:
-// la de lectura puede consultar las vistas pero NO escribir; la de carga sí puede escribir.
+// SEG-02: lectura puede leer pero no escribir; carga sí escribe
 const { leerVariables } = require('../src/config/env');
 const { conectar } = require('../src/config/mongo');
 
@@ -19,7 +18,7 @@ const anotar = (ok, texto) => { resultados.push(ok); console.log(`${ok ? 'OK   '
       await lector.db.collection('campeones').insertOne({ _id: 'intruso' });
       anotar(false, 'cuenta de lectura: pudo ESCRIBIR (no debería)');
     } catch (e) {
-      // MongoDB responde 13 (Unauthorized); Atlas responde 8000 (AtlasError) con "not allowed to do action".
+      // Mongo local da 13; Atlas da 8000 con "not allowed to do action"
       const rechazada = e.code === 13 || /not (allowed|authorized)/i.test(e.message);
       anotar(rechazada, `cuenta de lectura: escritura rechazada (${e.message})`);
     }

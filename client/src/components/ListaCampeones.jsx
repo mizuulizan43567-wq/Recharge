@@ -1,7 +1,7 @@
 import { filtrarCampeones } from '../logic/cooldown';
 import { Cargando, Error } from './Estado';
 
-// HU-001 listado, HU-002 búsqueda y HU-003 selección.
+// HU-001, HU-002, HU-003
 export function ListaCampeones({ carga, busqueda, onBuscar, seleccionado, onSeleccionar }) {
   const visibles = carga.datos ? filtrarCampeones(carga.datos, busqueda) : [];
   return (

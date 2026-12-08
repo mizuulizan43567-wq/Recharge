@@ -1,6 +1,6 @@
 import { abilityHasteTotal, cooldownReal, formatearSegundos } from '../logic/cooldown';
 
-// HU-004 cooldown por nivel, HU-005 y HU-013 cooldown real. Una columna por habilidad y una fila por nivel.
+// HU-004, HU-005, HU-013
 export function TablaCooldowns({ habilidades, ahManual, items, runas }) {
   const niveles = Math.max(...habilidades.map((h) => h.nivelMaximo));
   const columnas = habilidades.map((h) => ({ ...h, ah: abilityHasteTotal(h.codigo, ahManual, items, runas) }));

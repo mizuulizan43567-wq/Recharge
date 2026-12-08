@@ -8,7 +8,7 @@ import { Selector } from './components/Selector';
 import { BotonTema } from './components/BotonTema';
 import { Cargando, Error } from './components/Estado';
 
-// La preferencia de tema es solo de interfaz: se guarda en el navegador. Si el navegador lo bloquea, se ignora.
+// si el navegador bloquea localStorage, se sigue sin guardar
 const leerTema = () => { try { return localStorage.getItem('recharge-tema') || 'oscuro'; } catch { return 'oscuro'; } };
 const guardarTema = (t) => { try { localStorage.setItem('recharge-tema', t); } catch { /* sin almacenamiento */ } };
 
@@ -32,7 +32,7 @@ export default function App() {
   const cambiarAh = (texto) => {
     setTextoAh(texto);
     const r = validarAbilityHaste(texto);
-    if (r.ok) setAhManual(r.valor);  // un valor inválido no recalcula: se mantiene el último válido
+    if (r.ok) setAhManual(r.valor);  // si es inválido se queda el último valor válido
   };
 
   return (
@@ -83,13 +83,13 @@ export default function App() {
 
           <div className="selectores">
             <Selector titulo="Ítems con Ability Haste" carga={listaItems} seleccion={items} onCambiar={setItems} limite={MAX_ITEMS} />
-            {/* shortcut: las runas no tienen límite de selección; definir el máximo cuando se decida (CA-012.3) */}
+            {/* shortcut: runas sin límite por ahora; falta definir el máximo (CA-012.3) */}
             <Selector titulo="Runas con Ability Haste" carga={listaRunas} seleccion={runas} onCambiar={setRunas} />
           </div>
         </main>
       </div>
 
-      {/* Aviso exigido por la política "Legal Jibber Jabber" de Riot Games para proyectos de fans */}
+      {/* aviso obligatorio de la política Legal Jibber Jabber de Riot */}
       <footer className="pie">
         Recharge no está respaldado por Riot Games y no refleja las opiniones de Riot Games ni de nadie oficialmente
         involucrado en la producción o gestión de sus propiedades. Riot Games y todas las propiedades asociadas son marcas

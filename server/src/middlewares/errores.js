@@ -1,4 +1,4 @@
-// Manejo centralizado de errores: el detalle se registra en el servidor y el cliente recibe un mensaje genérico (SEG-08).
+// SEG-08: el detalle va al log, al cliente solo un mensaje genérico
 function rutaNoEncontrada(_req, res) {
   res.status(404).json({ error: 'Recurso no encontrado' });
 }

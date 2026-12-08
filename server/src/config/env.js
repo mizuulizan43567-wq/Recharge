@@ -1,5 +1,4 @@
-// Lectura y validación de las variables de entorno.
-// Las credenciales viven en el archivo .env (excluido del repositorio), nunca en el código (SEG-01).
+// credenciales solo en .env, nunca en el código (SEG-01)
 require('dotenv').config({ quiet: true });
 
 function leerVariables(nombresRequeridos) {

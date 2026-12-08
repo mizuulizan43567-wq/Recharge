@@ -1,4 +1,4 @@
-// Comunicación con la API de Recharge. La dirección se configura en .env (VITE_API_URL).
+// URL de la API en VITE_API_URL (.env)
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 async function pedir(ruta) {

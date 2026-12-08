@@ -1,5 +1,4 @@
-// Validación de entrada del parámetro :id (los ids de Data Dragon son alfanuméricos, ej.: "MonkeyKing").
-// Rechaza cualquier otra cosa antes de llegar a la base de datos.
+// los ids de Data Dragon son alfanuméricos (ej. MonkeyKing); lo demás se corta antes de llegar a Mongo
 const ID_VALIDO = /^[A-Za-z0-9]{1,40}$/;
 
 function validarId(req, res, next) {

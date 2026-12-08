@@ -1,12 +1,10 @@
-// Transformación de los datos de Data Dragon al modelo de datos de Recharge.
-// Data Dragon no entrega el Ability Haste como un campo numérico: se lee desde la descripción
-// (texto) de cada ítem y de cada runa, en inglés, que es el idioma con un formato estable.
+// Data Dragon no trae el AH como número: se saca de la descripción en inglés (es el formato más estable)
 const CDN = 'https://ddragon.leagueoflegends.com/cdn';
 const CODIGOS = ['Q', 'W', 'E', 'R'];
 
-// "<attention>20</attention> Ability Haste"  ->  20   (no captura "Ultimate Ability Haste")
+// "<attention>20</attention> Ability Haste" -> 20 (ojo: no debe tomar "Ultimate Ability Haste")
 const PATRON_ITEM = /<attention>\s*(\d+(?:\.\d+)?)\s*<\/attention>\s*Ability Haste/i;
-// "+8 Ability Haste", "<scaleLevel>5 - 15</scaleLevel> Ability Haste"  ->  primer número antes del texto
+// "+8 Ability Haste" o "5 - 15 Ability Haste" -> primer número
 const PATRON_RUNA = /(\d+(?:\.\d+)?)(?:\s*(?:-|to|–)\s*\d+(?:\.\d+)?)?\s*(?:<\/[^>]+>)?\s*(?:<[^>]+>)?\s*Ability Haste/i;
 
 const extraerAbilityHasteItem = (html) => { const m = PATRON_ITEM.exec(html || ''); return m ? Number(m[1]) : null; };
@@ -30,12 +28,11 @@ function transformarCampeon(resumen, detalle, version) {
   };
 }
 
-// itemsEn: ítems en inglés (para leer el Ability Haste). itemsLocal: mismos ítems en el idioma de la interfaz.
 function transformarItems(itemsEn, itemsLocal, version, overrides = {}) {
   const docs = [];
   for (const [id, it] of Object.entries(itemsEn)) {
-    if (!it.maps || it.maps['11'] !== true) continue;        // solo Grieta del Invocador
-    if (it.gold && it.gold.purchasable === false) continue;  // solo ítems comprables
+    if (!it.maps || it.maps['11'] !== true) continue;        // solo Grieta
+    if (it.gold && it.gold.purchasable === false) continue;  // solo comprables
     const o = overrides[id] || {};
     if (o.excluir) continue;
     const ah = o.abilityHaste ?? extraerAbilityHasteItem(it.description);
@@ -49,14 +46,13 @@ function transformarItems(itemsEn, itemsLocal, version, overrides = {}) {
       version,
     });
   }
-  // Data Dragon repite algunos ítems con un id más largo; se conserva el de id menor (el de la tienda normal).
+  // hay ítems repetidos con id más largo; me quedo con el id menor (el de la tienda normal)
   const vistos = new Set();
   return docs
     .sort((a, b) => Number(a._id) - Number(b._id))
     .filter((d) => !vistos.has(d.nombre) && vistos.add(d.nombre));
 }
 
-// arbolesEn / arbolesLocal: contenido de runesReforged.json
 function transformarRunas(arbolesEn, arbolesLocal, version, overrides = {}) {
   const docs = [];
   const pendientes = [];

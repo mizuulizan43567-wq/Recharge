@@ -1,5 +1,4 @@
-// Pruebas de integración contra un MongoDB real. Se omiten si no se define MONGODB_URI_PRUEBA.
-// Uso:  MONGODB_URI_PRUEBA=mongodb://127.0.0.1:27017 npm run test:integracion
+// se saltan si no está MONGODB_URI_PRUEBA (usar un Mongo local, nunca Atlas)
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { MongoClient } = require('mongodb');

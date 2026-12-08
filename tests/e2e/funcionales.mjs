@@ -1,13 +1,6 @@
-// Pruebas funcionales y de sistema (caja negra) de Recharge en un navegador real.
-// Recorre la aplicación como un usuario: frontend + API + MongoDB funcionando juntos.
-// Cada caso guarda una captura con fecha y hora en tests/evidencias/funcionales/.
-//
-// Requisitos (ver tests/plan-pruebas.md, sección "Cómo ejecutar"):
-//   1. Base con datos de prueba: mongosh "<URI>" --eval "var BASE='recharge_prueba', DATOS_PRUEBA=true" --file db/script.js
-//   2. API apuntando a esa base: MONGODB_DB=recharge_prueba npm start   (en server/)
-//   3. Frontend: npm run dev   (en client/)
-//   4. Aquí: npm install && npm test
-// Variables opcionales: APP_URL, API_URL, CHROME_PATH (Chromium propio), SIN_IMAGENES=1 (sin acceso a Data Dragon).
+// CF-01 a CF-17 en Chromium: frontend + API + Mongo juntos, con captura fechada de cada caso.
+// Necesita la base recharge_prueba, la API con MONGODB_DB=recharge_prueba y el frontend corriendo
+// (pasos en tests/plan-pruebas.md). Variables: APP_URL, API_URL, CHROME_PATH, SIN_IMAGENES=1
 import puppeteer from 'puppeteer';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const APP = process.env.APP_URL || 'http://localhost:5173';
 const API = process.env.API_URL || 'http://localhost:3000';
 const SALIDA = fileURLToPath(new URL('../evidencias/funcionales/', import.meta.url));
-// PNG 1x1 para reemplazar las imágenes de Data Dragon cuando no hay acceso a internet.
+// PNG 1x1 para cuando no hay acceso a Data Dragon
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGPorbIGAAMOAU2fIL0dAAAAAElFTkSuQmCC', 'base64');
 
 await mkdir(SALIDA, { recursive: true });
@@ -36,7 +29,7 @@ async function nuevaPagina({ ancho = 1366, alto = 900, bloquearApi = false } = {
   return p;
 }
 
-// Agrega a la captura una franja con el ID del caso y la fecha y hora de ejecución.
+// pone el ID del caso y la fecha en la captura
 async function capturar(p, id) {
   await p.evaluate((texto) => {
     const s = document.createElement('div');
@@ -70,7 +63,7 @@ const ficha = async (p, seccion, nombre) => {
   for (const f of fichas) if ((await f.$eval('.ficha-nombre', (x) => x.textContent)) === nombre) return f;
   throw new Error(`no existe la ficha ${nombre}`);
 };
-// Selecciona el texto del campo y lo reemplaza, como haría un usuario (sin pasar por un campo vacío intermedio).
+// reemplaza el texto seleccionado (ver INC-01: borrar primero dejaba el campo en 0)
 const escribirAh = async (p, valor) => {
   await p.click('.campo-ah input', { clickCount: 3 });
   if (valor) await p.keyboard.type(valor); else await p.keyboard.press('Backspace');

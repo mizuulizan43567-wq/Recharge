@@ -1,4 +1,3 @@
-// npm run db:setup  ->  crea colecciones con validación, índices y vistas en la base de datos.
 const { leerVariables } = require('../src/config/env');
 const { conectar } = require('../src/config/mongo');
 const { configurarBaseDeDatos } = require('../db/configurar');

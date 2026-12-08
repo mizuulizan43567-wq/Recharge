@@ -1,5 +1,4 @@
-// Validación previa de los datos antes de escribirlos en la base (segunda línea de defensa,
-// además del esquema de MongoDB). Cada función devuelve la lista de errores; vacía si el dato es válido.
+// filtro antes del $jsonSchema de Mongo; cada función devuelve los errores ([] = válido)
 const HABILIDADES = ['Q', 'W', 'E', 'R'];
 const esTexto = (v) => typeof v === 'string' && v.trim().length > 0;
 const esNumero = (v) => typeof v === 'number' && Number.isFinite(v);

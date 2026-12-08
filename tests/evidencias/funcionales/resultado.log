@@ -1,4 +1,4 @@
-=== Pruebas funcionales de Recharge — 2026-12-08T15:58:27.914Z — http://localhost:5173 ===
+=== Pruebas funcionales de Recharge — 2026-12-08T16:33:43.448Z — http://localhost:5173 ===
 [OK]    CF-01 (HU-001) El listado muestra imagen y nombre de cada campeón — Ahri, Garen, Jayce
 [OK]    CF-02 (HU-001) Si la API no responde se muestra un error sin bloquear la interfaz — No se pudo cargar la lista de campeones. Revisa que la API esté encendida.
 [OK]    CF-03 (HU-002) La búsqueda filtra sin distinguir mayúsculas — "AH" → Ahri

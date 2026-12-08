@@ -1,5 +1,4 @@
-// Esquemas de la base de datos: reglas de validación ($jsonSchema) e índices de cada colección.
-// MongoDB rechaza cualquier documento que no cumpla estas reglas (integridad a nivel de base de datos).
+// $jsonSchema estricto: Mongo rechaza cualquier documento que no cumpla
 const HABILIDADES = ['Q', 'W', 'E', 'R'];
 
 const campeones = {

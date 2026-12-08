@@ -1,4 +1,4 @@
-// Capa de rutas: solo métodos GET (la API es de solo lectura).
+// solo GET: la API no escribe
 const { Router } = require('express');
 const { validarId } = require('../middlewares/validarId');
 

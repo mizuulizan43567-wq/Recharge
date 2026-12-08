@@ -2,7 +2,7 @@ import { Cargando, Error } from './Estado';
 
 const ALCANCE = { basicas: 'Q, W y E', Q: 'solo Q', W: 'solo W', E: 'solo E', R: 'solo R' };
 
-// HU-010/HU-011 ítems y HU-012 runas: un clic agrega o quita; `limite` impide superar los espacios disponibles.
+// HU-010, HU-011, HU-012 · limite = máx. de espacios (6 para ítems)
 export function Selector({ titulo, carga, seleccion, onCambiar, limite }) {
   const ids = new Set(seleccion.map((s) => s.id));
   const lleno = limite && seleccion.length >= limite;

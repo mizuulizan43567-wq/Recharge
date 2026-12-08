@@ -1,8 +1,5 @@
-// "Procedimiento almacenado" de despliegue: sp_desplegar_catalogo.
-// Los datos nuevos se cargan primero en colecciones temporales (stg_*). Luego un pipeline con $merge,
-// que se ejecuta dentro del servidor, los incorpora a las colecciones definitivas: inserta los nuevos y
-// reemplaza los existentes, sin duplicar. Por último elimina los documentos de versiones anteriores.
-// Si un documento no cumple el esquema de la colección, MongoDB lo rechaza.
+// equivale a sp_desplegar_catalogo: stg_* -> $merge (inserta o reemplaza, sin duplicar)
+// y después borra lo de versiones anteriores
 const ETAPAS = [
   { staging: 'stg_campeones', destino: 'campeones' },
   { staging: 'stg_items', destino: 'items' },

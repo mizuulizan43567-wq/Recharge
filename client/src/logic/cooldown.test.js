@@ -1,5 +1,4 @@
-// Pruebas unitarias de la lógica del cálculo (casos CP-01 a CP-05 de la estrategia de pruebas).
-// Ejecutar con:  npm test
+// CP-01 a CP-05 · npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cooldownReal, abilityHasteTotal, validarAbilityHaste, formatearSegundos, filtrarCampeones } from './cooldown.js';
