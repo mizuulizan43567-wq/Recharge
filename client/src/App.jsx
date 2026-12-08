@@ -88,6 +88,13 @@ export default function App() {
           </div>
         </main>
       </div>
+
+      {/* Aviso exigido por la política "Legal Jibber Jabber" de Riot Games para proyectos de fans */}
+      <footer className="pie">
+        Recharge no está respaldado por Riot Games y no refleja las opiniones de Riot Games ni de nadie oficialmente
+        involucrado en la producción o gestión de sus propiedades. Riot Games y todas las propiedades asociadas son marcas
+        comerciales o marcas registradas de Riot Games, Inc.
+      </footer>
     </div>
   );
 }

@@ -42,6 +42,7 @@ img { display: block; border-radius: 8px; }
 
 /* Estructura */
 .app { max-width: 1400px; margin: 0 auto; padding: 16px; }
+.pie { margin-top: 24px; font-size: 12px; line-height: 1.5; color: var(--texto-2); text-align: center; }
 .barra { display: flex; align-items: baseline; gap: 16px; padding: 4px 4px 16px; }
 .marca { margin: 0; font-size: 26px; color: var(--acento); letter-spacing: 0.5px; }
 .lema { margin: 0; color: var(--texto-2); flex: 1; }
