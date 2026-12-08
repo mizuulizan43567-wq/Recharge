@@ -20,7 +20,7 @@ export function Selector({ titulo, carga, seleccion, onCambiar, limite }) {
       </header>
       {lleno && <p className="aviso" role="status">Alcanzaste el máximo de {limite} espacios. Quita uno para agregar otro.</p>}
       {carga.cargando && <Cargando />}
-      {carga.error && <Error texto={`No se pudo cargar: ${titulo.toLowerCase()}.`} />}
+      {carga.error && <Error texto={`No se pudo cargar la sección ${titulo}.`} />}
       <ul className="rejilla">
         {(carga.datos || []).map((x) => {
           const activo = ids.has(x.id);
