@@ -6,7 +6,7 @@ Recharge muestra el tiempo de recarga de las cuatro habilidades (Q, W, E y R) de
 
 | | |
 |---|---|
-| **Aplicación publicada** | https://recharge-self.vercel.app |
+| **Aplicación publicada** | [recharge-self.vercel.app](https://recharge-self.vercel.app) |
 | **API publicada** | [recharge-api-68wx.onrender.com/campeones](https://recharge-api-68wx.onrender.com/campeones) (la primera petición puede tardar ~50 s si estaba inactiva) |
 | **Elevator Pitch (YouTube)** | PENDIENTE: link público de YouTube |
 | **Autor** | Oscar Javier Lizana Abarca — INACAP Sede Maipú, 2026 |
