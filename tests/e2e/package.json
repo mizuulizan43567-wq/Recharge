@@ -1,0 +1,12 @@
+{
+  "name": "recharge-pruebas-funcionales",
+  "private": true,
+  "type": "module",
+  "description": "Pruebas funcionales y de sistema de Recharge en un navegador real (Chromium)",
+  "scripts": {
+    "test": "node funcionales.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^24.0.0"
+  }
+}
