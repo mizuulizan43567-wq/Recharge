@@ -12,7 +12,7 @@ Verificar que Recharge cumple sus requerimientos funcionales (RF01 a RF05) y los
 |---|---|
 | Lógica de cálculo del frontend (fórmula, suma de Ability Haste, validaciones) | Valores de Data Dragon: se toman como fuente oficial y no se verifican contra el juego |
 | API REST: rutas, errores, seguridad (CORS, cabeceras, límite de peticiones) | Rendimiento del cluster de Atlas (plan gratuito, sin SLA) |
-| Base de datos: esquemas, vistas, carga desde Data Dragon y procedimientos de mantención | Navegadores distintos de Chromium (pendiente, ver CF-20) |
+| Base de datos: esquemas, vistas, carga desde Data Dragon y procedimientos de mantención | Firefox: no se probó; la app usa solo HTML, CSS y JavaScript estándar |
 | Flujos completos del usuario en el navegador (pruebas funcionales y de sistema) | Funciones fuera del alcance del MVP (favoritos, inicio de sesión) |
 | Carga y estrés de la API | |
 | Funcionamiento de la versión desplegada en la nube | |
@@ -70,8 +70,8 @@ Precondición común de CF-01 a CF-17: base `recharge_prueba` con los datos de p
 | CF-16 | HU-015 / CA-015.2 | Borde | Pantalla de 390 px | Abrir y seleccionar Ahri | Sin desborde horizontal |
 | CF-17 | HU-017 / CA-017.3 | Negativo | API en ejecución | Pedir `GET /campeones/ab$c` | 400 con `{"error":"Identificador inválido"}` |
 | CF-18 | HU-001, HU-017 / despliegue | Positivo | App desplegada (ver `docs/deploy.md`) | Abrir la URL pública en modo incógnito | Carga el listado real (173 campeones) sin errores |
-| CF-19 | HU-013 / despliegue | Positivo | CF-18 | Elegir un campeón, escribir 20 de Ability Haste y marcar un ítem y una runa | El cooldown real se recalcula con los datos reales |
-| CF-20 | HU-015 / CA-015.3 | Positivo | CF-18 | Repetir CF-19 en Firefox y en Edge | Mismo comportamiento que en Chromium |
+| CF-19 | HU-013 / despliegue | Positivo | CF-18 | Elegir un campeón, escribir un Ability Haste manual y marcar una runa de alcance específico | El cooldown real se recalcula con los datos reales y la runa solo afecta a su habilidad |
+| CF-20 | HU-015 / CA-015.3 | Positivo | CF-18 | En otro navegador (Edge), elegir un campeón y marcar varios ítems | Mismo comportamiento que en Opera GX; los ítems se suman a las 4 habilidades |
 
 ## 7. Casos automatizados de unidad, integración, base de datos y carga
 

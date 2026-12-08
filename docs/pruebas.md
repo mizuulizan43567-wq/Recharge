@@ -17,7 +17,7 @@ Documento de pruebas del proyecto, dividido en dos partes:
 | Procedimientos de mantención | 12 | 12 | 0 | 0 |
 | Funcionales y de sistema | 17 | 17 | 0 | 0 |
 | Carga y estrés | 4 | 4 | 0 | 0 |
-| Despliegue | 3 | 0 | 0 | 3 |
-| **Total** | **80** | **77** | **0** | **3** |
+| Despliegue | 3 | 3 | 0 | 0 |
+| **Total** | **80** | **80** | **0** | **0** |
 
-Ejecución: 8 de diciembre de 2026. Los casos de despliegue se completan sobre la URL pública.
+Ejecución: 8 de diciembre de 2026, incluida la versión publicada en https://recharge-self.vercel.app.

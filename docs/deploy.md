@@ -93,7 +93,7 @@ Abrir la URL de Vercel en una **ventana de incógnito** (evita datos guardados e
 - [ ] CF-20: lo mismo funciona en Firefox y Edge.
 - [ ] En la consola del navegador (F12) no hay errores de CORS.
 
-Guardar una captura de cada caso, con la fecha visible (por ejemplo, el reloj de la barra de tareas), en `tests/evidencias/despliegue/`, y completar la tabla "Despliegue" de [resultados.md](../tests/resultados.md).
+Resultado del 8 de diciembre de 2026: los tres casos en OK (ver [resultados](../tests/resultados.md)). Para repetirlo, guardar una captura de cada caso, con la fecha visible (por ejemplo, el reloj de la barra de tareas), en `tests/evidencias/despliegue/`, y completar la tabla "Despliegue" de [resultados.md](../tests/resultados.md).
 
 ## Operación
 

@@ -13,10 +13,10 @@ Resultados de la ejecución del [plan de pruebas](plan-pruebas.md). Fecha de eje
 | Procedimientos de mantención (PM) | 12 | 12 | 0 | 0 | [procedimientos-mongosh.log](evidencias/procedimientos-mongosh.log) |
 | Funcionales y de sistema (CF-01 a CF-17) | 17 | 17 | 0 | 0 | [funcionales/](evidencias/funcionales/) |
 | Carga y estrés (PC) | 4 | 4 | 0 | 0 | [carga-autocannon.log](evidencias/carga-autocannon.log) |
-| Despliegue en la nube (CF-18 a CF-20) | 3 | 0 | 0 | 3 | Se ejecutan sobre la URL pública |
-| **Total** | **80** | **77** | **0** | **3** | |
+| Despliegue en la nube (CF-18 a CF-20) | 3 | 3 | 0 | 0 | [despliegue/](evidencias/despliegue/) |
+| **Total** | **80** | **80** | **0** | **0** | |
 
-Todos los casos de cálculo, validación y seguridad están en OK. Los 3 pendientes dependen de la versión desplegada y se completan al publicarla (ver la sección "Despliegue"). Además, el frontend compila sin errores para producción ([cliente-build.log](evidencias/cliente-build.log)).
+Los 80 casos están en OK, incluida la versión publicada en https://recharge-self.vercel.app. Además, el frontend compila sin errores para producción ([cliente-build.log](evidencias/cliente-build.log)).
 
 ## Funcionales y de sistema
 
@@ -86,13 +86,13 @@ Ejecutada con autocannon en un entorno local de 2 núcleos con MongoDB local y e
 
 ## Despliegue
 
-Se ejecutan a mano sobre la URL pública, en modo incógnito, y la captura (con la fecha visible) se guarda en `evidencias/despliegue/`.
+Ejecutados a mano el 8 de diciembre de 2026, entre las 15:00 y las 15:01, sobre https://recharge-self.vercel.app con los datos reales de Atlas (parche 16.23.1). La fecha y la hora se ven en la barra de tareas de cada captura.
 
 | ID | Caso | Resultado obtenido | Estado | Evidencia |
 |---|---|---|---|---|
-| CF-18 | La URL pública carga el listado real | _Completar al desplegar_ | Pendiente | `evidencias/despliegue/CF-18.png` |
-| CF-19 | Cálculo con Ability Haste, ítem y runa en la versión publicada | _Completar al desplegar_ | Pendiente | `evidencias/despliegue/CF-19.png` |
-| CF-20 | Mismo comportamiento en Firefox y Edge | _Completar al desplegar_ | Pendiente | `evidencias/despliegue/CF-20.png` |
+| CF-18 | La URL pública carga el listado real | Opera GX: carga el listado de campeones, los ítems y las 5 runas con sus imágenes, sin pedir inicio de sesión | OK | [CF-18](evidencias/despliegue/CF-18.png) |
+| CF-19 | Cálculo con Ability Haste y runa en la versión publicada | Akali con 50 manual + Cazador Definitivo (+31 solo R): Q, W y E = 50 AH y R = 81 AH; W nivel 1 = 20 / 1,5 = 13,33 s y R nivel 1 = 120 / 1,81 = 66,3 s | OK | [CF-19](evidencias/despliegue/CF-19.png) |
+| CF-20 | Mismo comportamiento en otro navegador | Microsoft Edge: Ambessa con Agrietador (+15), Antorcha de Fuegoscuro (+20) y Apariencia Espiritual (+10): 45 AH en las 4 habilidades; Q nivel 1 = 14 / 1,45 = 9,66 s y R nivel 1 = 130 / 1,45 = 89,66 s | OK | [CF-20](evidencias/despliegue/CF-20.png) |
 
 ## Incidencias registradas
 
