@@ -1,0 +1,19 @@
+{
+  "items": {},
+  "runas": {
+    "8106": { "abilityHaste": 31, "habilidadEspecifica": "R", "nota": "Cazador Definitivo: 6 + 5 por acumulador, máximo 5 acumuladores. Solo la definitiva." },
+    "9105": { "abilityHaste": 15, "habilidadEspecifica": "basicas", "nota": "Leyenda: Presteza: 1,5 por acumulador, máximo 10. Solo habilidades básicas." },
+    "8316": { "abilityHaste": 10, "nota": "Comodín: 1 por acumulador, máximo 10. VERIFICAR en el juego." },
+    "8210": { "abilityHaste": 10, "nota": "Trascendencia: 5 en el nivel 5 y 5 en el nivel 8." }
+  },
+  "runasExtra": [
+    {
+      "_id": "5007",
+      "nombre": "Fragmento: Velocidad de habilidades",
+      "arbol": "Fragmentos",
+      "imagenUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/StatMods/StatModsCDRScalingIcon.png",
+      "abilityHaste": 8,
+      "habilidadEspecifica": null
+    }
+  ]
+}
