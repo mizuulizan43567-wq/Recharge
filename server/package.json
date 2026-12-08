@@ -1,0 +1,26 @@
+{
+  "name": "recharge-server",
+  "version": "1.0.0",
+  "description": "API y base de datos de Recharge (calculadora de cooldown de League of Legends)",
+  "private": true,
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:setup": "node scripts/db-setup.js",
+    "db:seed": "node scripts/seed.js",
+    "db:seed:prueba": "node scripts/seed.js --dry-run",
+    "db:verificar": "node scripts/db-verificar.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "test:unitarias": "node --test \"tests/unitarias/*.test.js\"",
+    "test:integracion": "node --test \"tests/integracion/*.test.js\""
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "mongodb": "^7.9.1"
+  }
+}
