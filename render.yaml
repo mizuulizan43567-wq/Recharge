@@ -1,0 +1,23 @@
+# Despliegue de la API de Recharge en Render (Blueprint). Ver docs/deploy.md.
+# Las credenciales NO van aquí: se ingresan en el panel de Render (sync: false).
+services:
+  - type: web
+    name: recharge-api
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /campeones
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI_LECTURA
+        sync: false
+      - key: MONGODB_DB
+        value: recharge
+      - key: FRONTEND_URL
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
