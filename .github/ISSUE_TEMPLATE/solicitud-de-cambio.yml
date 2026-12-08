@@ -1,0 +1,59 @@
+name: Solicitud de cambio
+description: Pide una corrección, mejora o función nueva para Recharge (ver docs/proceso-cambios.md)
+title: "[CR] "
+labels: ["solicitud-de-cambio", "estado: recibida"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Completa todos los campos obligatorios. Las solicitudes incompletas se devuelven y su plazo empieza cuando se completan.
+        Proceso completo y tiempos de respuesta: archivo docs/proceso-cambios.md del repositorio.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de cambio
+      options:
+        - Error
+        - Mejora de una función existente
+        - Función nueva
+        - Datos (valor de un ítem o una runa)
+        - Documentación
+    validations:
+      required: true
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción
+      description: Qué necesitas y por qué. Si es un error, los pasos para reproducirlo, el resultado esperado y el obtenido.
+    validations:
+      required: true
+  - type: dropdown
+    id: prioridad
+    attributes:
+      label: Prioridad sugerida
+      options:
+        - "Crítica: la aplicación no funciona o calcula mal para todos"
+        - "Alta: una función principal falla o un dato importante es incorrecto"
+        - "Media: mejora útil o error con alternativa"
+        - "Baja: cambio estético o deseable"
+    validations:
+      required: true
+  - type: textarea
+    id: impacto
+    attributes:
+      label: Impacto
+      description: A quién afecta y qué pasa si no se hace.
+    validations:
+      required: true
+  - type: input
+    id: fecha
+    attributes:
+      label: Fecha requerida
+      placeholder: DD-MM-AAAA
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidencia
+      description: Capturas, navegador, campeón, ítems o runas involucrados.
