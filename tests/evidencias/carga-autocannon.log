@@ -1,0 +1,10 @@
+# Evidencia: prueba de carga y estrés de la API (autocannon)
+# Fecha de ejecución (UTC): 2026-12-08 15:50:36
+# Entorno: 2 núcleos, Node v22.23.5, MongoDB 8 local, catálogo de prueba reducido (3 campeones)
+# Escenarios: 10 conexiones x 10 s (/campeones y /campeones/Ahri), 100 conexiones x 10 s (estrés), y límite real de 100/min
+# Campos: reqs = peticiones totales, rps = peticiones por segundo, p50/p97_5/p99/max = latencia en ms
+
+{"ruta":"/campeones","conns":10,"limite":1000000000,"reqs":18700,"rps":1870,"p50":4,"p97_5":12,"p99":14,"max":45,"errores":0,"timeouts":0,"non2xx":0}
+{"ruta":"/campeones/Ahri","conns":10,"limite":1000000000,"reqs":19390,"rps":1939,"p50":4,"p97_5":11,"p99":13,"max":32,"errores":0,"timeouts":0,"non2xx":0}
+{"ruta":"/campeones","conns":100,"limite":1000000000,"reqs":17792,"rps":1779,"p50":49,"p97_5":107,"p99":123,"max":1383,"errores":0,"timeouts":0,"non2xx":0}
+{"ruta":"/campeones","conns":10,"limite":100,"reqs":43742,"rps":8749,"p50":0,"p97_5":3,"p99":4,"max":35,"errores":0,"timeouts":0,"non2xx":43642}

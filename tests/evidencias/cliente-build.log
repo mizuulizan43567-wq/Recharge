@@ -1,0 +1,14 @@
+# Evidencia: compilación del frontend (versión de producción en client/dist)
+# Fecha de ejecución (UTC): 2026-12-08 15:58:26
+# Comando: cd client && npm run build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.47 kB │ gzip:  0.31 kB
+dist/assets/index-DeNAlDXC.css    5.55 kB │ gzip:  1.85 kB
+dist/assets/index-VE5HEHQ7.js   227.70 kB │ gzip: 71.52 kB
+
+✓ built in 133ms

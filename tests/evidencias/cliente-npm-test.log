@@ -1,0 +1,20 @@
+# Evidencia: pruebas automatizadas del cliente (lógica de cálculo)
+# Fecha de ejecución (UTC): 2026-12-08 15:58:26
+# Comando: cd client && npm test -- --test-reporter=spec
+# Entorno: Node v22.23.5
+
+✔ CP-01: 10 s con 100 de Ability Haste da 5 s (0.84535ms)
+✔ CP-02: valores no numéricos o negativos no son válidos (0.218581ms)
+✔ CP-03: vacío equivale a 0 y un número válido se acepta (0.667892ms)
+✔ CP-04: 20 manual + ítem general 20 + runa de 10 solo para Q: Q usa 50 y W usa 40 (1.460844ms)
+✔ el alcance 'basicas' aplica a Q, W y E, pero no a la R (0.259507ms)
+✔ formatea los segundos con hasta 2 decimales (0.195587ms)
+✔ búsqueda parcial, sin mayúsculas ni tildes, y con caracteres especiales como texto (0.577707ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.632421

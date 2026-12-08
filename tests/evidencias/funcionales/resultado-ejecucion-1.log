@@ -1,0 +1,19 @@
+=== Pruebas funcionales de Recharge — 2026-12-08T15:48:50.612Z — http://localhost:5173 ===
+[OK]    CF-01 (HU-001) El listado muestra imagen y nombre de cada campeón — Ahri, Garen, Jayce
+[OK]    CF-02 (HU-001) Si la API no responde se muestra un error sin bloquear la interfaz — No se pudo cargar la lista de campeones. Revisa que la API esté encendida.
+[OK]    CF-03 (HU-002) La búsqueda filtra sin distinguir mayúsculas — "AH" → Ahri
+[OK]    CF-04 (HU-002) Sin coincidencias muestra "Sin resultados" y caracteres especiales no rompen la búsqueda — ".*" → Sin resultados; al borrar vuelven los 3
+[OK]    CF-05 (HU-003) Seleccionar un campeón muestra su detalle en la misma página y otro lo reemplaza — Garen → Ahri, misma URL
+[OK]    CF-06 (HU-004) La tabla muestra Q, W, E y R por nivel y un cooldown igual en todos los niveles una sola vez — Ahri: 5 niveles, Q y E con valor único
+[OK]    CF-07 (HU-004) Un campeón con 6 niveles muestra las 6 filas — Jayce: 6 niveles
+[OK]    CF-08 (HU-005) Con 100 de Ability Haste, W nivel 1 pasa de 12 s a 6 s — CD real = 12 / (1 + 100/100) = 6 s
+[FALLA] CF-09 (HU-005) Valores no numéricos o negativos muestran un aviso y no recalculan — "-5" cambió el cálculo
+[OK]    CF-10 (HU-005) Campo vacío equivale a 0: se muestran los cooldowns base — W nivel 1 = 12 s
+[OK]    CF-11 (HU-010) Los ítems muestran imagen, nombre, Ability Haste y la habilidad a la que aplican — 7 ítems, uno marcado "solo R"
+[OK]    CF-12 (HU-011) Se pueden elegir hasta 6 ítems; el séptimo se bloquea con un aviso — contador 6 / 6, séptimo deshabilitado y aviso visible
+[OK]    CF-13 (HU-012) Una runa con alcance "básicas" se suma a Q, W y E, pero no a la R — 10 AH, 10 AH, 10 AH, 0 AH
+[OK]    CF-14 (HU-013) Se suman manual, ítems y runas: 20 manual + ítem 20 + ítem 15 solo R + runa 10 básicas — Q/W/E 50 AH, R 55 AH; R nivel 1 = 100 / 1,55 = 64.52 s
+[OK]    CF-15 (HU-014) El tema cambia al instante y se mantiene al volver a abrir — oscuro → claro, se mantiene tras recargar
+[OK]    CF-16 (HU-015) En celular (390 px) no hay desborde horizontal — sin desborde
+[OK]    CF-17 (HU-017) La API rechaza un identificador inválido sin llegar a la base de datos — 400 {"error":"Identificador inválido"}
+=== Resumen: 17 casos, 16 OK, 1 FALLA ===

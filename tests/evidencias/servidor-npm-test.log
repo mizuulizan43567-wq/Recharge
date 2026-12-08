@@ -1,0 +1,50 @@
+# Evidencia: pruebas automatizadas del servidor (unitarias + integración)
+# Fecha de ejecución (UTC): 2026-12-08 15:58:25
+# Comando: cd server && MONGODB_URI_PRUEBA=mongodb://127.0.0.1:27018 npm test -- --test-reporter=spec
+# Entorno: Node v22.23.5, MongoDB 8 local (base de prueba temporal, nunca Atlas)
+
+✔ GET /campeones: 200, ordenado y solo id, nombre e imagen (CA-017.1) (158.419311ms)
+✔ GET /campeones/:id: detalle con 4 habilidades y cooldownUnico (6.105251ms)
+✔ GET /items y /runas: solo los que otorgan Ability Haste (12.202728ms)
+✔ identificador inválido: 400 con mensaje genérico (CP-07, CA-017.3) (15.054668ms)
+✔ identificador válido inexistente: 404 (CP-08, CA-017.4) (4.557788ms)
+✔ métodos de escritura no existen y no modifican datos (CP-09, CA-017.5) (21.303336ms)
+✔ operadores NoSQL en la consulta se ignoran (CP-10) (3.172135ms)
+✔ CORS: permite solo el origen del frontend (CA-017.6) (5.588905ms)
+✔ cabeceras de seguridad y sin x-powered-by (SEG-06) (2.959559ms)
+✔ límite de peticiones: responde 429 al superarlo (SEG-07) (9.995612ms)
+✔ detrás de un proxy (Render), el límite se aplica por usuario y no a todos juntos (SEG-07) (13.032617ms)
+✔ error de base de datos: 500 genérico sin detalles internos (CA-017.2, SEG-08) (2.789617ms)
+✔ configura colecciones, índices y vistas, y se puede repetir sin errores (109.813333ms)
+✔ la base de datos rechaza documentos que no cumplen el esquema (6.501059ms)
+✔ la carga completa despliega el catálogo y la base queda consistente (46.454282ms)
+✔ repetir la carga no duplica datos (idempotente) (45.74902ms)
+✔ una versión nueva reemplaza los datos y elimina los obsoletos (38.294127ms)
+✔ vista v_campeones_listado: solo id, nombre e imagen, ordenado por nombre (1.66951ms)
+✔ vista v_campeon_detalle: marca los cooldowns que no varían por nivel (3.177715ms)
+✔ vistas de ítems y runas: solo Ability Haste y ordenadas (3.074582ms)
+✔ el modo de prueba (simulación) no escribe en la base de datos (3.08748ms)
+✔ agrega las runas extra, acepta el alcance basicas y avisa de overrides sin coincidencia (33.446477ms)
+✔ extrae el Ability Haste de la descripción de un ítem (0.691425ms)
+✔ no confunde el Ultimate Ability Haste ni los ítems sin Ability Haste (0.284767ms)
+✔ transforma un campeón con sus 4 habilidades y cooldowns por nivel (0.607357ms)
+✔ filtra los ítems: solo Grieta del Invocador, comprables y con Ability Haste (0.307431ms)
+✔ los overrides permiten excluir un ítem o marcar una habilidad específica (1.107523ms)
+✔ transforma las runas y separa las que no tienen un valor claro (0.562453ms)
+✔ un override de runa resuelve una runa pendiente (0.208166ms)
+✔ elimina los ítems duplicados (conserva el id menor) y recorta los nombres (0.16982ms)
+✔ acepta habilidades con 6 rangos (por ejemplo, Jayce o Udyr) (0.593924ms)
+✔ acepta un campeón válido (1.211661ms)
+✔ rechaza un campeón con menos de 4 habilidades (0.155593ms)
+✔ rechaza cooldowns negativos o no numéricos (0.127942ms)
+✔ rechaza un nivel máximo fuera de rango y una imagen sin https (0.07561ms)
+✔ valida ítems y runas con Ability Haste (1.89952ms)
+✔ acepta el alcance 'basicas' (solo Q, W y E) (0.294127ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 962.636192
