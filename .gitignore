@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Credenciales: nunca se suben. Usa .env.example como plantilla
+.env
+.env.*
+!.env.example
+
+# Compilados y temporales
+dist/
+*.log
+!tests/evidencias/**/*.log
+.DS_Store
+Thumbs.db
