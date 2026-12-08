@@ -1,0 +1,134 @@
+/* Paleta definida en el informe: tema oscuro por defecto y acento dorado. */
+:root, :root[data-tema='oscuro'] {
+  --fondo: #121212;
+  --superficie: #1e1e1e;
+  --elevado: #2a2a2a;
+  --borde: #333333;
+  --texto: #e0e0e0;
+  --texto-2: #a0a0a0;
+  --acento: #c89b3c;
+  --sobre-acento: #121212;
+  --error: #cf6679;
+  --aviso: #ffb74d;
+  color-scheme: dark;
+}
+:root[data-tema='claro'] {
+  --fondo: #f5f5f7;
+  --superficie: #ffffff;
+  --elevado: #f0f0f2;
+  --borde: #dcdce0;
+  --texto: #1a1a1a;
+  --texto-2: #5a5a5a;
+  --acento: #8a6516;
+  --sobre-acento: #ffffff;
+  --error: #b3261e;
+  --aviso: #8a5a00;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+button, input { font: inherit; color: inherit; }
+img { display: block; border-radius: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* Estructura */
+.app { max-width: 1400px; margin: 0 auto; padding: 16px; }
+.barra { display: flex; align-items: baseline; gap: 16px; padding: 4px 4px 16px; }
+.marca { margin: 0; font-size: 26px; color: var(--acento); letter-spacing: 0.5px; }
+.lema { margin: 0; color: var(--texto-2); flex: 1; }
+.contenido { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; align-items: start; }
+.principal { display: grid; gap: 16px; min-width: 0; }
+.selectores { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.panel { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; }
+
+/* Lista de campeones */
+.lista { position: sticky; top: 16px; max-height: calc(100vh - 100px); display: flex; flex-direction: column; gap: 12px; }
+.buscador input, .campo-ah input {
+  width: 100%; padding: 10px 12px; border-radius: 8px;
+  background: var(--elevado); border: 1px solid var(--borde);
+}
+.buscador input:focus, .campo-ah input:focus { border-color: var(--acento); outline: none; }
+.campeones { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+.campeon {
+  width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 8px;
+  background: none; border: 1px solid transparent; border-radius: 8px; cursor: pointer; text-align: left;
+}
+.campeon:hover { background: var(--elevado); }
+.campeon[aria-pressed='true'] { background: var(--elevado); border-color: var(--acento); font-weight: 600; }
+
+/* Detalle */
+.vacio-detalle { text-align: center; padding: 40px 16px; color: var(--texto-2); }
+.vacio-detalle h2 { color: var(--texto); margin: 0 0 6px; }
+.cabecera-campeon { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.cabecera-campeon h2 { margin: 0; font-size: 22px; }
+.titulo { margin: 0; color: var(--texto-2); }
+.campo-ah { margin-left: auto; display: grid; gap: 4px; width: 190px; color: var(--texto-2); font-size: 13px; }
+.campo-ah input { font-size: 16px; color: var(--texto); }
+.campo-ah input[aria-invalid='true'] { border-color: var(--error); }
+.ayuda { color: var(--texto-2); font-size: 13px; margin: 10px 0 12px; }
+.ayuda-error { color: var(--error); }
+
+/* Tabla de cooldowns */
+.tabla-envoltura { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; text-align: center; font-variant-numeric: tabular-nums; }
+.tabla th, .tabla td { padding: 8px; border-bottom: 1px solid var(--borde); }
+.tabla thead th { vertical-align: bottom; }
+.tabla tbody th { color: var(--texto-2); font-weight: 500; width: 64px; }
+.codigo { display: block; font-size: 20px; color: var(--acento); }
+.nombre-habilidad { display: block; font-weight: 500; font-size: 13px; }
+.ah { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; background: var(--elevado); color: var(--texto-2); font-size: 12px; font-weight: 500; }
+.tabla td small { display: block; color: var(--texto-2); font-size: 12px; }
+.tabla td.unico { background: var(--elevado); }
+.tabla td.vacio { color: var(--texto-2); }
+.ah, .tabla td strong, .tabla td small.base { white-space: nowrap; }
+
+/* Selectores de ítems y runas */
+.selector-cabecera { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.selector-cabecera h3 { margin: 0; font-size: 16px; flex: 1; }
+.contador { color: var(--texto-2); font-size: 13px; }
+.enlace { background: none; border: none; color: var(--acento); cursor: pointer; padding: 0; font-size: 13px; }
+.aviso { color: var(--aviso); font-size: 13px; margin: 0 0 10px; }
+.rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ficha {
+  width: 100%; height: 100%; display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto;
+  column-gap: 8px; align-items: center; padding: 6px; text-align: left; cursor: pointer;
+  background: var(--elevado); border: 1px solid transparent; border-radius: 8px;
+}
+.ficha img { grid-row: span 2; }
+.ficha:hover:not(:disabled) { border-color: var(--borde); }
+.ficha[aria-pressed='true'] { border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); }
+.ficha:disabled { opacity: 0.45; cursor: not-allowed; }
+.ficha-nombre { font-size: 13px; line-height: 1.2; }
+.ficha-ah { font-size: 12px; color: var(--acento); font-weight: 600; }
+.ficha-ah em { color: var(--texto-2); font-style: normal; font-weight: 400; }
+
+/* Tema y estados */
+.boton-tema { background: var(--elevado); border: 1px solid var(--borde); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.estado { color: var(--texto-2); display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.estado-error { color: var(--error); }
+.girando { width: 14px; height: 14px; border: 2px solid var(--borde); border-top-color: var(--acento); border-radius: 50%; animation: girar 0.8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .girando { animation: none; } }
+
+/* HU-015: en pantallas angostas los paneles se apilan */
+@media (max-width: 980px) {
+  .selectores { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .contenido { grid-template-columns: 1fr; }
+  .lista { position: static; max-height: 45vh; }
+  .lema { display: none; }
+  .campo-ah { margin-left: 0; width: 100%; }
+  .tabla th, .tabla td { padding: 6px 3px; }
+  .tabla tbody th { width: 40px; }
+  .nombre-habilidad { font-size: 12px; }
+}
