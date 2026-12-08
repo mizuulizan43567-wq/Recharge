@@ -14,6 +14,7 @@ function leerVariables(nombresRequeridos) {
     localeDdragon: process.env.DDRAGON_LOCALE || 'es_MX',
     origenFrontend: process.env.FRONTEND_URL,
     puerto: Number(process.env.PORT) || 3000,
+    proxiesConfiables: Number(process.env.TRUST_PROXY) || 0,
   };
 }
 

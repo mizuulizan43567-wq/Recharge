@@ -105,6 +105,16 @@ test('límite de peticiones: responde 429 al superarlo (SEG-07)', opciones, asyn
   } finally { s.close(); }
 });
 
+test('detrás de un proxy (Render), el límite se aplica por usuario y no a todos juntos (SEG-07)', opciones, async () => {
+  const { s, url } = await iniciar(crearApp({ db, origenFrontend: FRONTEND, limitePorMinuto: 2, proxiesConfiables: 1 }));
+  try {
+    const pedir = (ip) => fetch(`${url}/items`, { headers: { 'X-Forwarded-For': ip } }).then((r) => r.status);
+    const usuarioA = [await pedir('203.0.113.1'), await pedir('203.0.113.1'), await pedir('203.0.113.1')];
+    assert.deepEqual(usuarioA, [200, 200, 429]);
+    assert.equal(await pedir('203.0.113.2'), 200);
+  } finally { s.close(); }
+});
+
 test('error de base de datos: 500 genérico sin detalles internos (CA-017.2, SEG-08)', opciones, async () => {
   const dbRota = { collection: () => ({ find: () => ({ toArray: async () => { throw new Error('conexión perdida a cluster0 user=admin'); } }) }) };
   const errorOriginal = console.error;

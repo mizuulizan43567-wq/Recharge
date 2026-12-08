@@ -6,7 +6,7 @@ const { crearApp } = require('./app');
 (async () => {
   const cfg = leerVariables(['MONGODB_URI_LECTURA', 'FRONTEND_URL']);
   const { cliente, db } = await conectar(cfg.uriLectura, cfg.baseDatos);
-  const servidor = crearApp({ db, origenFrontend: cfg.origenFrontend }).listen(cfg.puerto, () =>
+  const servidor = crearApp({ db, origenFrontend: cfg.origenFrontend, proxiesConfiables: cfg.proxiesConfiables }).listen(cfg.puerto, () =>
     console.log(`API de Recharge escuchando en http://localhost:${cfg.puerto} (frontend permitido: ${cfg.origenFrontend})`));
   const cerrar = () => servidor.close(() => cliente.close().then(() => process.exit(0)));
   process.on('SIGINT', cerrar);
