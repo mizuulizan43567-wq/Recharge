@@ -1,0 +1,11 @@
+{
+  "name": "recharge-prueba-carga",
+  "private": true,
+  "description": "Prueba de carga y estrés de la API de Recharge (autocannon), contra una base MongoDB local de prueba",
+  "scripts": {
+    "test": "node carga.js"
+  },
+  "dependencies": {
+    "autocannon": "^8.0.0"
+  }
+}
