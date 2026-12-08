@@ -4,8 +4,8 @@ Recharge se publica en tres servicios gratuitos: el frontend en **Vercel**, la A
 
 | Parte | Servicio | URL |
 |---|---|---|
-| Frontend | Vercel | PENDIENTE: URL de Vercel |
-| API | Render | PENDIENTE: URL de Render |
+| Frontend | Vercel | [recharge-self.vercel.app](https://recharge-self.vercel.app) |
+| API | Render | [recharge-api-68wx.onrender.com](https://recharge-api-68wx.onrender.com/campeones) |
 | Base de datos | MongoDB Atlas (M0, São Paulo) | Privada: solo accesible con usuario y contraseña |
 
 ## Arquitectura de despliegue
@@ -45,10 +45,10 @@ flowchart LR
 |---|---|---|
 | Render | `MONGODB_URI_LECTURA` | Cadena de conexión de `api_lector` (se ingresa en el panel, nunca en el código) |
 | Render | `MONGODB_DB` | `recharge` |
-| Render | `FRONTEND_URL` | URL de producción de Vercel, sin `/` al final |
+| Render | `FRONTEND_URL` | URL de producción de Vercel, sin `/` al final: `https://recharge-self.vercel.app`. No usar la URL de un despliegue puntual (`recharge-xxxx-...vercel.app`), que Vercel protege con inicio de sesión |
 | Render | `TRUST_PROXY` | `1` (Render pone un proxy delante de la API) |
 | Render | `NODE_VERSION` | `22` |
-| Vercel | `VITE_API_URL` | URL de Render, sin `/` al final |
+| Vercel | `VITE_API_URL` | URL de Render, sin `/` al final: `https://recharge-api-68wx.onrender.com` |
 
 `PORT` no se define: Render lo asigna y la API lo lee automáticamente.
 
