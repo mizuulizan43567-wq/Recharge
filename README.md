@@ -119,6 +119,7 @@ cd client && npm test
 | [Manual de instalación](docs/manual-instalacion.md) | Requisitos, dependencias, configuración de Atlas, variables de entorno y problemas comunes |
 | [Manual de usuario](docs/manual-usuario.md) | Funcionalidades y flujos principales, con capturas |
 | [Despliegue](docs/deploy.md) | Arquitectura en la nube y pasos en Render, Vercel y Atlas |
+| [Documentación del código](docs/documentacion-codigo.md) | Módulos, funciones públicas, parámetros y dependencias |
 | [Modelo de datos](docs/db/modelo.md) | Colecciones, vistas, usuarios y diagrama |
 | [Proceso de cambios](docs/proceso-cambios.md) | Cómo pedir modificaciones y cómo se evalúan |
 | [Protocolo de mantenciones](docs/protocolo-mantenciones.md) | Mantención correctiva, preventiva, adaptativa y perfectiva |
